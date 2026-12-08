@@ -1,0 +1,36 @@
+class Solution {
+    /**
+     * @param {number[]} heights
+     * @return {number}
+     */
+    largestRectangleArea(heights) {
+        const stack = [];
+        let maxArea = 0;
+
+        for (let i = 0; i < heights.length; i++) {
+            while (stack.length > 0 && heights[i] < heights[stack[stack.length - 1]]) {
+                const height = heights[stack.pop()];
+
+                const width = stack.length === 0 ? i : i - stack[stack.length - 1] - 1;
+
+                const area = height * width;
+                maxArea = Math.max(maxArea, area);
+            }
+
+            stack.push(i);
+        }
+
+        // Process remaining bars
+        while (stack.length > 0) {
+            const height = heights[stack.pop()];
+
+            const width =
+                stack.length === 0 ? heights.length : heights.length - stack[stack.length - 1] - 1;
+
+            const area = height * width;
+            maxArea = Math.max(maxArea, area);
+        }
+
+        return maxArea;
+    }
+}
